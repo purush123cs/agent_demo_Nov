@@ -1,0 +1,20 @@
+{
+  "llms": {
+    "classifier": {
+      "max_output_tokens": 500,
+      "reasoning": {
+        "effort": "minimal"
+      }
+    }
+  },
+  "agents": [
+    {
+      "name": "CurrentWeatherAssistant",
+      "description": "You tell current weather details"
+    },
+    {
+      "name": "ApiDetailsChecker",
+      "description": "You check the details of the input api"
+    }
+  ]
+}

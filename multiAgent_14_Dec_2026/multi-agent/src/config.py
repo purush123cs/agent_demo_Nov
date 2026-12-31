@@ -12,6 +12,9 @@ class ReasoningConfig(BaseModel):
 class LLMConfig(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
+    model_provider: str = Field(min_length=1)
+    model_deployment_name: str = Field(min_length=1)
+    system_message: str = Field(min_length=1)
     max_output_tokens: int = Field(gt=0, strict=True)
     reasoning: ReasoningConfig
 
@@ -20,6 +23,8 @@ class LLMConfigurations(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     classifier: LLMConfig
+    current_weather_text_to_structured_output_resolver: LLMConfig
+    current_weather_json_to_natural_language_converter: LLMConfig
 
 
 class AgentConfig(BaseModel):

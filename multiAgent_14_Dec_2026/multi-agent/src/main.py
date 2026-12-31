@@ -1,7 +1,9 @@
+from typing import Any
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 from src.trace_config import configure_tracing
-from src.graph import classification_graph
+from src.graph import chat_graph
 
 configure_tracing()
 
@@ -9,20 +11,17 @@ configure_tracing()
 app = FastAPI()
 
 
-class ClassificationRequest(BaseModel):
+class ChatRequest(BaseModel):
     message: str
 
 
-class ClassificationResponse(BaseModel):
-    classification: str | None
+class ChatResponse(BaseModel):
+    response: str | None = None
 
 
-@app.get("/")
-def read_root():
-    return {"Hello": "World"}
-
-
-@app.post("/classify", response_model=ClassificationResponse)
-def classify(request: ClassificationRequest) -> ClassificationResponse:
-    result = classification_graph.invoke({"message": request.message})
-    return ClassificationResponse(classification=result["classification"])
+@app.post("/chat", response_model=ChatResponse)
+async def chat(request: ChatRequest) -> ChatResponse:
+    result = await chat_graph.ainvoke({"message": request.message})
+    return ChatResponse(
+        response=result.get("weather_report"),
+    )

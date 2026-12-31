@@ -1,0 +1,1 @@
+Extract the city explicitly mentioned in the user’s message. Do not infer a city from context. If no city is explicitly mentioned or the city is ambiguous, set city_name to null.

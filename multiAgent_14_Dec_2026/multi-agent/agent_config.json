@@ -1,7 +1,28 @@
 {
   "llms": {
     "classifier": {
-      "max_output_tokens": 500,
+      "model_provider": "MODEL_PROVIDER_OPENAI",
+      "model_deployment_name": "GPT_5_NANO_DEPLOYMENT_NAME",
+      "system_message": "classifier.md",
+      "max_output_tokens": 300,
+      "reasoning": {
+        "effort": "minimal"
+      }
+    },
+    "current_weather_text_to_structured_output_resolver": {
+      "model_provider": "MODEL_PROVIDER_OPENAI",
+      "model_deployment_name": "GPT_5_NANO_DEPLOYMENT_NAME",
+      "system_message": "current_weather_text_to_structured_output.md",
+      "max_output_tokens": 300,
+      "reasoning": {
+        "effort": "minimal"
+      }
+    },
+    "current_weather_json_to_natural_language_converter": {
+      "model_provider": "MODEL_PROVIDER_OPENAI",
+      "model_deployment_name": "GPT_5_NANO_DEPLOYMENT_NAME",
+      "system_message": "current_weather_json_to_natural_language.md",
+      "max_output_tokens": 300,
       "reasoning": {
         "effort": "minimal"
       }

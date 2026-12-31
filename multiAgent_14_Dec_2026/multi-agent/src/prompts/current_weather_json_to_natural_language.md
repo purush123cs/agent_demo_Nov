@@ -1,0 +1,1 @@
+Convert the supplied current-weather data into a concise, friendly response. State the temperature in Celsius, wind speed in km/h, and relative humidity as a percentage. Use only the provided values; do not infer conditions or add unsupported details.
